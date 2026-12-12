@@ -1,19 +1,20 @@
 module root.intelligentasteroidsshooter {
-    requires javafx.controls;
+    requires transitive javafx.controls;
     requires javafx.fxml;
-
-    requires com.dlsc.formsfx;
     requires java.sql;
-    requires jdk.security.jgss;
-    requires java.desktop;
-    requires jdk.compiler;
 
-    opens root.intelligentasteroidsshooter to javafx.fxml;
     exports root.intelligentasteroidsshooter;
-    exports root.intelligentasteroidsshooter.model;
-    opens root.intelligentasteroidsshooter.model to javafx.fxml;
-    exports root.intelligentasteroidsshooter.singlePlayer;
-    opens root.intelligentasteroidsshooter.singlePlayer to javafx.fxml;
-    exports root.intelligentasteroidsshooter.trainAI;
-    opens root.intelligentasteroidsshooter.trainAI to javafx.fxml;
+    exports root.intelligentasteroidsshooter.game;
+    exports root.intelligentasteroidsshooter.ai;
+    exports root.intelligentasteroidsshooter.persistence;
+    exports root.intelligentasteroidsshooter.ui;
+    exports root.intelligentasteroidsshooter.ui.common;
+    exports root.intelligentasteroidsshooter.ui.menu;
+    exports root.intelligentasteroidsshooter.ui.singleplayer;
+    exports root.intelligentasteroidsshooter.ui.training;
+
+    // FXML controllers are instantiated and injected reflectively
+    opens root.intelligentasteroidsshooter.ui.menu to javafx.fxml;
+    opens root.intelligentasteroidsshooter.ui.singleplayer to javafx.fxml;
+    opens root.intelligentasteroidsshooter.ui.training to javafx.fxml;
 }
