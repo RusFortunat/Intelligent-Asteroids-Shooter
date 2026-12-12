@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="chooseFighterPane" prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="root.intelligentasteroidsshooter.singlePlayer.ChooseFighterController">
+<AnchorPane fx:id="chooseFighterPane" prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="root.intelligentasteroidsshooter.ui.singleplayer.ChooseFighterController">
    <children>
 
       <Button fx:id="SWButton" layoutX="247.0" layoutY="216.0" mnemonicParsing="false" onAction="#onSWButtonClick" prefHeight="25.0" prefWidth="112.0" text="Millennium Falke" />

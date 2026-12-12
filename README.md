@@ -4,14 +4,26 @@ Classic ATARI-like asteroid shooter game with an AI twist -- in additional to Si
 
 ## Installation
 
-This is a Java desktop application that was written with JavaFX. Therefore, to install and run the application after cloning the project, you will need to have [Maven](https://maven.apache.org/download.cgi), [JDK 23](https://www.oracle.com/java/technologies/downloads/#jdk23-linux), and [JavaFX](https://gluonhq.com/products/javafx/) on your machine. Assuming you have all three (and added Maven & JDK to your PATH as well), use the following command to generate .jar file that is needed for app execution:
+This is a Java desktop application written with JavaFX. You need JDK 21 or newer; Maven and JavaFX are downloaded automatically by the included Maven wrapper. From the repository root, run the app with
 ```
-mvn package
+./mvnw javafx:run          # Windows: mvnw.cmd javafx:run
 ```
-and then this command to launch the app
+or build the jar (this also runs the tests) and launch it, still from the repository root (the game's databases are stored in `src/main/resources/.../DBs`):
 ```
-java --add-modules javafx.controls,javafx.fxml --module-path .\dependency-jars\ -jar .\Intelligent-Asteroids-Shooter-1.0-SNAPSHOT.jar
+./mvnw package
+java --add-modules javafx.controls,javafx.fxml --module-path target/dependency-jars -jar target/Intelligent-Asteroids-Shooter-1.0-SNAPSHOT.jar
 ```
+
+### Project layout
+All packages live under `root.intelligentasteroidsshooter`:
+- `game` – the game rules and physics, independent of JavaFX (used for play, training and tests)
+- `ai` – neural network, observations, the evolutionary trainer and the network pilot
+- `persistence` – the H2 databases: saved networks and the single-player record table
+- `ui` – the JavaFX windows; `Navigator` opens them
+  - `ui.common` – rendering of a game, the fixed-rate game loop, images and shared styles
+  - `ui.menu` – the start screen
+  - `ui.singleplayer` – ship and difficulty selection, the game, the game-over screen with the record table
+  - `ui.training` – the training window: training runs on a background thread while the best network so far plays in the game pane
 
 ## Descriptiion
 ### Single Player
